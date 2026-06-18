@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>EcoWallet — Nostr-Powered M-PESA Merchant Wallet</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">🌿⚡</span>
+    <div>
+      <h1>EcoWallet</h1>
+      <p class="sub">Nostr-Powered Eco-Commerce Wallet for M-PESA Merchants</p>
+    </div>
+  </div>
+  <div class="rate" id="rate">1 BTC ≈ KES 8,450,000</div>
+</header>
+
+<main class="grid">
+
+  <!-- BUYER -->
+  <section class="card" id="buyer-card">
+    <h2>🛒 Global Buyer Checkout</h2>
+    <p class="muted">An international customer buys from an eco-merchant in Nairobi.</p>
+
+    <label>Item</label>
+    <select id="item">
+      <option value="2500">Recycled-tyre sandals — KES 2,500</option>
+      <option value="5400">Solar lantern — KES 5,400</option>
+      <option value="12000">Bamboo bicycle frame — KES 12,000</option>
+    </select>
+
+    <button id="generateInvoice" class="primary">Generate Lightning Invoice</button>
+
+    <div id="invoiceBox" class="hidden">
+      <label>BOLT11 Invoice</label>
+      <code id="invoice"></code>
+      <div class="row">
+        <span id="invoiceAmount"></span>
+        <button id="payInvoice" class="success">Pay ⚡</button>
+      </div>
+      <div class="status" id="buyerStatus"></div>
+    </div>
+  </section>
+
+  <!-- MERCHANT -->
+  <section class="card" id="merchant-card">
+    <h2>🏪 Merchant Wallet</h2>
+    <p class="muted">Embedded, non-custodial. Balances live in the merchant's pocket.</p>
+
+    <div class="balance">
+      <div>
+        <span class="label">Balance</span>
+        <span class="big" id="balanceSats">0 sats</span>
+        <span class="muted" id="balanceKes">≈ KES 0</span>
+      </div>
+    </div>
+
+    <label>Withdraw to M-PESA</label>
+    <div class="row">
+      <input id="withdrawKes" type="number" placeholder="Amount in KES" min="100" />
+      <input id="msisdn" type="tel" placeholder="07XX XXX XXX" />
+    </div>
+    <button id="broadcastSwap" class="primary">Broadcast Pontmore Swap over Nostr</button>
+
+    <div id="swapBox" class="hidden">
+      <label>Pontmore Swap Event (NIP-?? kind 30078)</label>
+      <pre id="swapEvent"></pre>
+      <div class="status" id="merchantStatus"></div>
+    </div>
+
+    <h3>Activity</h3>
+    <ul id="activity" class="activity"></ul>
+  </section>
+
+  <!-- AGENT -->
+  <section class="card" id="agent-card">
+    <h2>🧑‍💼 M-PESA Agent (Pontmore)</h2>
+    <p class="muted">Local liquidity providers listen on Nostr and clear swaps.</p>
+
+    <div class="agent-meta">
+      <span class="pill">Agent: <b>Wanjiru Liquidity Co.</b></span>
+      <span class="pill">Float: <b id="agentFloat">KES 250,000</b></span>
+      <span class="pill">Spread: <b>1.2%</b></span>
+    </div>
+
+    <h3>Open Swap Requests</h3>
+    <ul id="swapQueue" class="queue">
+      <li class="empty">Listening on Nostr relays… no open swaps.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>FOSS · MIT License · Built for the Pride Inn Expo · Powered by Pontmore + Nostr + Lightning</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
